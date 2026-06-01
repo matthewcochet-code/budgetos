@@ -1,0 +1,48 @@
+// ─── ADDITIONS CATÉGORIE 3 ─────────────────────────────────────────
+// Ajouter ces modèles au schema.prisma existant
+
+model Tag {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  color     String   @default("#6366f1")
+  createdAt DateTime @default(now())
+
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions TransactionTag[]
+
+  @@unique([userId, name])
+  @@index([userId])
+  @@map("tags")
+}
+
+model TransactionTag {
+  transactionId String
+  tagId         String
+
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  tag         Tag         @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([transactionId, tagId])
+  @@map("transaction_tags")
+}
+
+model UserPreferences {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  dashboardLayout Json    @default("{\"widgets\":[\"balance\",\"savings\",\"subscriptions\",\"health_score\",\"goals\",\"cashflow\"],\"order\":[\"balance\",\"cashflow\",\"health_score\",\"savings\",\"subscriptions\",\"goals\"]}")
+  theme          String   @default("system")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
+// ─── AJOUTER sur le modèle Transaction existant ────────────────────
+// tags TransactionTag[]
+
+// ─── AJOUTER sur le modèle User existant ───────────────────────────
+// tags           Tag[]
+// preferences    UserPreferences?

@@ -1,0 +1,29 @@
+{
+  "name": "BudgetOS",
+  "short_name": "BudgetOS",
+  "description": "Gérez votre budget personnel intelligemment",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "categories": ["finance", "productivity"],
+  "lang": "fr",
+  "shortcuts": [
+    {
+      "name": "Ajouter une dépense",
+      "url": "/expenses?action=new",
+      "description": "Enregistrer rapidement une dépense"
+    },
+    {
+      "name": "Tableau de bord",
+      "url": "/dashboard",
+      "description": "Voir le résumé du mois"
+    }
+  ]
+}

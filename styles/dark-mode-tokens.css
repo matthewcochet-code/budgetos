@@ -1,0 +1,97 @@
+/* ─── DARK MODE TOKENS — globals.css ─────────────────────────────────
+   Ajouter dans la section :root / .dark de votre globals.css existant
+   Compatible shadcn/ui (HSL CSS variables)
+──────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 0 0% 100%;
+    --foreground: 224 71% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+
+    /* Brand */
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Neutrals */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 9% 46%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 224 71% 4%;
+
+    /* States */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 83% 53%;
+
+    /* Chart tokens */
+    --chart-1: 221 83% 53%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 0 84% 60%;
+    --chart-5: 280 65% 60%;
+
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    /* Surfaces */
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+    --card: 224 71% 6%;
+    --card-foreground: 213 31% 91%;
+    --popover: 224 71% 5%;
+    --popover-foreground: 213 31% 91%;
+
+    /* Brand */
+    --primary: 221 83% 60%;
+    --primary-foreground: 224 71% 4%;
+
+    /* Neutrals */
+    --secondary: 224 71% 8%;
+    --secondary-foreground: 215 20% 65%;
+    --muted: 224 71% 8%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 224 71% 9%;
+    --accent-foreground: 213 31% 91%;
+
+    /* States */
+    --destructive: 0 63% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 224 71% 11%;
+    --input: 224 71% 11%;
+    --ring: 221 83% 60%;
+
+    /* Chart tokens */
+    --chart-1: 221 83% 60%;
+    --chart-2: 142 71% 50%;
+    --chart-3: 38 92% 55%;
+    --chart-4: 0 84% 65%;
+    --chart-5: 280 65% 65%;
+  }
+}
+
+/* ─── DARK MODE — composants personnalisés ────────────────────────── */
+
+/* Sidebar */
+.dark .sidebar {
+  @apply bg-card border-border;
+}
+
+/* Cards avec gradient */
+.dark .metric-card {
+  @apply bg-card/80 backdrop-blur-sm;
+}
+
+/* Scrollbar */
+.dark ::-webkit-scrollbar-track { background: hsl(var(--background)); }
+.dark ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 4px; }
+.dark ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
